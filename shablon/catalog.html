@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Направления — Универсальный шаблон</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="На главную"><span class="brand-mark" aria-hidden="true">М</span><span class="brand-name">Название<br>организации</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="menu-toggle-lines" aria-hidden="true"></span><span class="visually-hidden">Открыть меню</span></button>
+      <nav class="main-nav" id="main-nav" aria-label="Главная навигация">
+        <a class="nav-link" href="index.html">Главная</a><a class="nav-link is-current" href="catalog.html" aria-current="page">Направления</a><a class="button button-primary header-account" href="account.html">Личный кабинет</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- БЛОК 1. Крупный заголовок слева и описание ниже. -->
+    <section class="page-intro">
+      <div class="container page-intro-inner">
+        <p class="eyebrow">Каталог</p>
+        <h1>Направления и возможности</h1>
+        <p class="page-description">На этой странице собраны основные направления работы. Замените заголовок и вводный текст на содержание конкретного задания.</p>
+      </div>
+    </section>
+
+    <!-- БЛОК 2. Сетка карточек. Число колонок меняется через --card-columns в CSS. -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-heading section-heading-left"><p class="eyebrow">Выберите направление</p><h2>Все материалы</h2></div>
+        <div class="card-grid">
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=850&q=80" alt="Цифровые технологии" loading="lazy"><div class="info-card-content"><span class="card-kicker">Направление 01</span><h3>Цифровые навыки</h3><p>Современные технологии и инструменты для решения ежедневных рабочих задач.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375b1b1?auto=format&fit=crop&w=850&q=80" alt="Командная работа" loading="lazy"><div class="info-card-content"><span class="card-kicker">Направление 02</span><h3>Эффективные коммуникации</h3><p>Навыки переговоров, публичных выступлений и конструктивной обратной связи.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=850&q=80" alt="Обучение и развитие" loading="lazy"><div class="info-card-content"><span class="card-kicker">Направление 03</span><h3>Управление командой</h3><p>Инструменты развития сотрудников, делегирования и принятия решений.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=850&q=80" alt="Планирование и документы" loading="lazy"><div class="info-card-content"><span class="card-kicker">Материал 04</span><h3>Планирование</h3><p>Пример дополнительного описания. Длинный текст аккуратно ограничивается по высоте.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=850&q=80" alt="Рабочее пространство" loading="lazy"><div class="info-card-content"><span class="card-kicker">Материал 05</span><h3>Рабочая среда</h3><p>Описание карточки может быть любой длины, но не будет вытеснять соседние элементы.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=850&q=80" alt="Совещание" loading="lazy"><div class="info-card-content"><span class="card-kicker">Материал 06</span><h3>Командные встречи</h3><p>Добавьте здесь краткое описание, которое объясняет пользу материала.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=850&q=80" alt="Занятие в аудитории" loading="lazy"><div class="info-card-content"><span class="card-kicker">Материал 07</span><h3>Образовательные события</h3><p>Пара предложений о мероприятиях, обучении или важных новостях.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+          <article class="info-card"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=850&q=80" alt="Офисное пространство" loading="lazy"><div class="info-card-content"><span class="card-kicker">Материал 08</span><h3>Полезные ресурсы</h3><p>Последняя карточка в демонстрационной сетке из восьми элементов.</p><a class="text-link" href="#">Подробнее <span aria-hidden="true">→</span></a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 3. Форма обратной связи. Она демонстрационная: реальную отправку подключает backend/портал. -->
+    <section class="section">
+      <div class="container form-layout">
+        <div><p class="eyebrow">Обратная связь</p><h2>Остались вопросы?</h2><p class="muted-text">Заполните форму, чтобы отправить сообщение. В демонстрационном шаблоне данные никуда не отправляются.</p></div>
+        <form class="feedback-form" data-demo-form>
+          <div class="form-row">
+            <label>Имя<input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required></label>
+            <label>Электронная почта<input type="email" name="email" placeholder="name@example.ru" autocomplete="email" required></label>
+          </div>
+          <label>Комментарий<textarea name="comment" rows="6" placeholder="Напишите ваш вопрос или комментарий" required></textarea></label>
+          <div class="form-actions"><button class="button button-primary" type="submit">Отправить</button><p class="form-message" data-form-message role="status" aria-live="polite"></p></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <a class="brand footer-brand" href="index.html" aria-label="На главную"><span class="brand-mark" aria-hidden="true">М</span><span class="brand-name">Название<br>организации</span></a>
+      <nav class="footer-links" aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="catalog.html">Направления</a><a href="#">Новости</a><a href="#">Проекты</a><a href="#">О портале</a><a href="#">Документы</a><a href="#">Контакты</a><a href="#">Обратная связь</a><a href="#">Вопросы и ответы</a><a href="#">Полезные ссылки</a><a href="account.html">Личный кабинет</a><a href="#">Политика сайта</a></nav>
+    </div>
+    <div class="container footer-bottom"><span>© Название организации, 2026</span><span>Информационный портал</span></div>
+  </footer>
+</body>
+</html>

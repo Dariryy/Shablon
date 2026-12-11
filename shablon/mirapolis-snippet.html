@@ -1,0 +1,174 @@
+<!-- MIRAPOLIS NEWS SNIPPET: вставляйте в HTML/Source-поле, если система разрешает тег style. -->
+<style>
+/*
+  СТИЛИ НОВОСТИ ДЛЯ MIRAPOLIS
+  Все селекторы ограничены .kep-news: стили не должны менять шапку,
+  меню и другие элементы корпоративного портала.
+  Цвета ниже — временный красно-белый пример, замените их по брендбуку.
+*/
+.kep-news {
+  --kep-accent: #d71920;
+  --kep-accent-dark: #a91319;
+  --kep-ink: #20242a;
+  --kep-muted: #68717d;
+  --kep-line: #e5e8ec;
+  --kep-soft: #f5f6f8;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  color: var(--kep-ink);
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.kep-news, .kep-news *, .kep-news *::before, .kep-news *::after { box-sizing: border-box; }
+.kep-news img { display: block; max-width: 100%; }
+.kep-news h1, .kep-news h2, .kep-news h3, .kep-news p { margin-top: 0; }
+.kep-news h1, .kep-news h2, .kep-news h3 { line-height: 1.16; }
+.kep-news__visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Бегущая строка из ТЗ. Учитывает системную настройку уменьшения анимации. */
+.kep-news__ticker { position: relative; overflow: hidden; padding: 10px 0; color: #fff; background: var(--kep-accent); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.kep-news__ticker-track { display: flex; width: max-content; animation: kep-news-marquee 24s linear infinite; }
+.kep-news__ticker-track span { flex: 0 0 auto; padding-left: 28px; white-space: nowrap; }
+@keyframes kep-news-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Внутренний баннер новости. */
+.kep-news__hero { position: relative; min-height: 390px; display: flex; align-items: flex-end; overflow: hidden; background: #313943; color: #fff; }
+.kep-news__hero-image, .kep-news__hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kep-news__hero-image { object-fit: cover; }
+.kep-news__hero-overlay { background: linear-gradient(90deg, rgba(18,24,32,.88) 0%, rgba(18,24,32,.58) 58%, rgba(18,24,32,.12) 100%); }
+.kep-news__hero-content { position: relative; z-index: 1; max-width: 780px; padding: 56px clamp(22px, 6vw, 66px); }
+.kep-news__eyebrow { margin-bottom: 14px; color: rgba(255,255,255,.82); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+.kep-news__hero h1 { max-width: 750px; margin-bottom: 18px; color: #fff; font-size: clamp(30px, 4.2vw, 48px); letter-spacing: -.03em; }
+.kep-news__hero-content > p:last-child { max-width: 590px; margin-bottom: 0; color: rgba(255,255,255,.9); font-size: 16px; }
+.kep-news__content { padding: 0 clamp(20px, 5.5vw, 62px) 58px; }
+.kep-news__intro { max-width: 850px; padding-block: 34px 42px; }
+.kep-news__lead { margin-bottom: 0; color: #424a54; font-size: clamp(17px, 2vw, 20px); line-height: 1.65; }
+.kep-news__section { padding-block: 30px 42px; }
+.kep-news__section-heading, .kep-news__numbers-heading { margin-bottom: 22px; }
+.kep-news__section-index { display: block; margin-bottom: 9px; color: var(--kep-accent); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.kep-news__section h2, .kep-news__numbers h2 { margin-bottom: 0; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.025em; }
+
+/* Три направления обучения — редактируемые карточки, не картинка. */
+.kep-news__directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.kep-news__direction-card { min-width: 0; padding: 24px 22px; border: 1px solid var(--kep-line); border-top: 3px solid var(--kep-accent); border-radius: 10px; background: #fff; }
+.kep-news__number { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-bottom: 20px; border-radius: 50%; color: var(--kep-accent); background: #fff0f0; font-size: 12px; font-weight: 800; }
+.kep-news__direction-card h3 { margin-bottom: 10px; font-size: 19px; }
+.kep-news__direction-card p { margin-bottom: 0; color: var(--kep-muted); font-size: 14px; }
+
+/* Блок с двумя цифрами. */
+.kep-news__numbers { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; align-items: center; margin-block: 10px 34px; padding: 30px; border-radius: 12px; background: var(--kep-soft); }
+.kep-news__numbers-heading { margin-bottom: 0; }
+.kep-news__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.kep-news__stat { display: flex; flex-direction: column; gap: 5px; }
+.kep-news__stat strong { color: var(--kep-accent); font-size: clamp(40px, 5vw, 56px); line-height: 1; }
+.kep-news__stat span { color: var(--kep-muted); font-size: 13px; }
+
+/* Дата и формат проведения. */
+.kep-news__details { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.kep-news__detail { padding: 20px 22px; border: 1px solid var(--kep-line); border-radius: 9px; }
+.kep-news__detail span { display: block; margin-bottom: 6px; color: var(--kep-muted); font-size: 12px; }
+.kep-news__detail strong { font-size: 16px; }
+
+/* Важное сообщение и кнопка. */
+.kep-news__notice { display: flex; align-items: center; gap: 15px; margin-top: 10px; padding: 18px 20px; border-left: 4px solid var(--kep-accent); border-radius: 0 8px 8px 0; background: #fff4f4; }
+.kep-news__notice-mark { flex: 0 0 28px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: var(--kep-accent); font-weight: 800; }
+.kep-news__notice p { margin: 0; color: #343a40; }
+.kep-news__action { display: flex; justify-content: center; padding-top: 30px; }
+.kep-news__button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 24px; padding: 13px 28px; border-radius: 7px; color: #fff !important; background: var(--kep-accent); font-size: 14px; font-weight: 800; text-decoration: none !important; transition: background .2s ease; }
+.kep-news__button:hover { background: var(--kep-accent-dark); }
+
+@media (max-width: 760px) {
+  .kep-news__hero { min-height: 360px; }
+  .kep-news__hero-content { padding-block: 42px; }
+  .kep-news__directions { grid-template-columns: 1fr; }
+  .kep-news__direction-card { padding: 20px; }
+  .kep-news__numbers { grid-template-columns: 1fr; gap: 22px; padding: 24px; }
+}
+@media (max-width: 520px) {
+  .kep-news__hero { min-height: 410px; }
+  .kep-news__hero-overlay { background: linear-gradient(0deg, rgba(18,24,32,.88), rgba(18,24,32,.2)); }
+  .kep-news__hero-content { padding: 28px 20px; }
+  .kep-news__hero h1 { font-size: 30px; }
+  .kep-news__content { padding-inline: 16px; padding-bottom: 36px; }
+  .kep-news__intro { padding-block: 26px 30px; }
+  .kep-news__details { grid-template-columns: 1fr; }
+  .kep-news__stat strong { font-size: 42px; }
+  .kep-news__notice { align-items: flex-start; padding: 15px; }
+  .kep-news__action { justify-content: stretch; }
+  .kep-news__button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kep-news__ticker-track { animation: none; }
+}
+
+</style>
+
+<article class="kep-news">
+<div aria-label="Открыта запись" class="kep-news__ticker">
+<div aria-hidden="true" class="kep-news__ticker-track">
+<span>Открыта запись  •  Открыта запись  •  Открыта запись  •  </span>
+<span>Открыта запись  •  Открыта запись  •  Открыта запись  •  </span>
+</div>
+<span class="kep-news__visually-hidden">Открыта запись</span>
+</div>
+<header class="kep-news__hero">
+<img alt="Участники образовательного мероприятия" class="kep-news__hero-image" src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"/>
+<div class="kep-news__hero-overlay"></div>
+<div class="kep-news__hero-content">
+<p class="kep-news__eyebrow">Академия КЭП · Образовательный интенсив</p>
+<h1>Академия КЭП: открываем новые возможности для развития</h1>
+<p>Практические занятия, современные инструменты работы и обмен опытом с коллегами.</p>
+</div>
+</header>
+<div class="kep-news__content">
+<section class="kep-news__intro">
+<p class="kep-news__lead">Стартует регистрация на новый образовательный интенсив Академии КЭП. Участников ждут практические занятия, современные инструменты работы и возможность обменяться опытом с коллегами.</p>
+</section>
+<section aria-labelledby="kep-directions-title" class="kep-news__section">
+<div class="kep-news__section-heading">
+<span class="kep-news__section-index">01 / ПРОГРАММА</span>
+<h2 id="kep-directions-title">Три направления обучения</h2>
+</div>
+<div class="kep-news__directions">
+<article class="kep-news__direction-card">
+<span class="kep-news__number">01</span>
+<h3>Цифровые навыки</h3>
+<p>Современные технологии и инструменты для решения ежедневных рабочих задач.</p>
+</article>
+<article class="kep-news__direction-card">
+<span class="kep-news__number">02</span>
+<h3>Эффективные коммуникации</h3>
+<p>Навыки переговоров, публичных выступлений и конструктивной обратной связи.</p>
+</article>
+<article class="kep-news__direction-card">
+<span class="kep-news__number">03</span>
+<h3>Управление командой</h3>
+<p>Инструменты развития сотрудников, делегирования и принятия решений.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="kep-numbers-title" class="kep-news__numbers">
+<div class="kep-news__numbers-heading"><span class="kep-news__section-index">02 / ФОРМАТ</span><h2 id="kep-numbers-title">Интенсив в цифрах</h2></div>
+<div class="kep-news__stats">
+<div class="kep-news__stat"><strong>12</strong><span>практических занятий</span></div>
+<div class="kep-news__stat"><strong>6</strong><span>приглашённых экспертов</span></div>
+</div>
+</section>
+<section aria-label="Даты и формат проведения" class="kep-news__details">
+<div class="kep-news__detail"><span>Когда</span><strong>с 1 по 12 февраля 2027 года</strong></div>
+<div class="kep-news__detail"><span>Формат</span><strong>очно и онлайн</strong></div>
+</section>
+<aside class="kep-news__notice">
+<span aria-hidden="true" class="kep-news__notice-mark">!</span>
+<p><strong>Важно!</strong> Регистрация открыта до 25 января. Количество мест ограничено.</p>
+</aside>
+<div class="kep-news__action" id="kep-registration">
+<!-- Замените # на фактическую ссылку регистрации, когда её предоставят. -->
+<a class="kep-news__button" href="#">Зарегистрироваться <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<!-- Стандартный подвал портала не дублируем: предполагается, что его добавляет сама система Mirapolis. -->
+</article>

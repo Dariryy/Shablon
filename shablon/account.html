@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Универсальный шаблон</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/account.js" defer></script>
+</head>
+<body class="account-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="На главную"><span class="brand-mark" aria-hidden="true">М</span><span class="brand-name">Название<br>организации</span></a>
+      <nav class="main-nav account-nav" aria-label="Навигация"><a class="nav-link" href="index.html">Главная</a><a class="nav-link" href="catalog.html">Направления</a></nav>
+    </div>
+  </header>
+
+  <main class="account-main">
+    <div class="container account-container">
+      <section class="account-card" aria-labelledby="account-title">
+        <a class="back-link" href="index.html">← На главную</a>
+        <div class="account-view is-visible" data-account-view="login">
+          <p class="eyebrow">Личный кабинет</p><h1 id="account-title">Вход в систему</h1><p class="muted-text">Введите данные учётной записи.</p>
+          <form class="account-form" data-account-form="login">
+            <label>Электронная почта<input type="email" name="email" autocomplete="username" placeholder="name@example.ru" required></label>
+            <label>Пароль<input type="password" name="password" autocomplete="current-password" placeholder="Введите пароль" required></label>
+            <button class="button button-primary button-full" type="submit">Войти</button>
+          </form>
+          <div class="account-links"><button type="button" class="link-button" data-show-view="forgot">Забыли пароль?</button><button type="button" class="link-button" data-show-view="register">Зарегистрироваться</button></div>
+          <p class="form-message" data-account-message role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="account-view" data-account-view="register" hidden>
+          <p class="eyebrow">Новая учётная запись</p><h1>Регистрация</h1><p class="muted-text">Заполните поля для создания учётной записи.</p>
+          <form class="account-form" data-account-form="register">
+            <label>Имя<input type="text" name="name" autocomplete="name" placeholder="Ваше имя" required></label>
+            <label>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="name@example.ru" required></label>
+            <label>Пароль<input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="Не менее 8 символов" required></label>
+            <button class="button button-primary button-full" type="submit">Создать аккаунт</button>
+          </form>
+          <div class="account-links"><button type="button" class="link-button" data-show-view="login">Уже есть аккаунт? Войти</button></div>
+          <p class="form-message" data-account-message role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="account-view" data-account-view="forgot" hidden>
+          <p class="eyebrow">Восстановление доступа</p><h1>Забыли пароль?</h1><p class="muted-text">Укажите электронную почту, связанную с учётной записью.</p>
+          <form class="account-form" data-account-form="forgot">
+            <label>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="name@example.ru" required></label>
+            <button class="button button-primary button-full" type="submit">Отправить инструкцию</button>
+          </form>
+          <div class="account-links"><button type="button" class="link-button" data-show-view="login">Вернуться ко входу</button></div>
+          <p class="form-message" data-account-message role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="account-view" data-account-view="dashboard" hidden>
+          <p class="eyebrow">Личный кабинет</p><h1>Добро пожаловать!</h1><p class="muted-text">Это демонстрационный экран после условной авторизации.</p>
+          <div class="dashboard-panel"><div class="dashboard-avatar" aria-hidden="true">П</div><div><strong data-demo-user>Пользователь</strong><p class="muted-text">Участник портала</p></div></div>
+          <h2 class="dashboard-subtitle">Мои данные</h2>
+          <div class="dashboard-links"><a href="#">Мой профиль <span>→</span></a><a href="#">Мои заявки <span>→</span></a><a href="#">Уведомления <span>→</span></a></div>
+          <button class="button button-outline button-full" type="button" data-logout>Выйти</button>
+        </div>
+      </section>
+      <p class="account-disclaimer">Демонстрация интерфейса. Для реальной авторизации, регистрации, восстановления пароля и отправки форм необходим сервер и подключение к API или штатным сервисам портала.</p>
+    </div>
+  </main>
+  <footer class="simple-footer"><div class="container">© Название организации, 2026</div></footer>
+</body>
+</html>

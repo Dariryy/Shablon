@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Новость об образовательном интенсиве Академии КЭП.">
+  <title>Академия КЭП — открыта запись</title>
+  <style>
+    /* Сброс только для самостоятельного просмотра файла. В Mirapolis его не переносить. */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main>
+    <article class="kep-news" aria-labelledby="kep-news-title">
+      <header class="kep-news__hero">
+        <img class="kep-news__hero-image"
+          src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+          alt="Участники образовательного мероприятия" fetchpriority="high">
+        <div class="kep-news__hero-shade" aria-hidden="true"></div>
+        <div class="kep-news__hero-content">
+          <h1 class="kep-news__title" id="kep-news-title">Академия КЭП:</h1>
+          <p class="kep-news__subtitle">открываем новые возможности<br>для развития</p>
+        </div>
+      </header>
+
+      <div class="kep-news__ticker" role="img" aria-label="Открыта запись">
+        <div class="kep-news__ticker-track" aria-hidden="true">
+          <div class="kep-news__ticker-group">
+            <span>Открыта запись</span><span>Открыта запись</span><span>Открыта запись</span><span>Открыта
+              запись</span><span>Открыта запись</span>
+          </div>
+          <div class="kep-news__ticker-group">
+            <span>Открыта запись</span><span>Открыта запись</span><span>Открыта запись</span><span>Открыта
+              запись</span><span>Открыта запись</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="kep-news__intro" aria-label="О программе интенсива">
+        <div class="kep-news__narrow kep-news__intro-inner">
+          <p class="kep-news__lead">Стартует регистрация на новый образовательный интенсив Академии КЭП.</p>
+          <p class="kep-news__list-caption">Участников ждут:</p>
+          <ol class="kep-news__benefits">
+            <li><span class="kep-news__number" aria-hidden="true">1.</span><span>практические занятия</span></li>
+            <li><span class="kep-news__number" aria-hidden="true">2.</span><span>современные инструменты работы</span>
+            </li>
+            <li><span class="kep-news__number" aria-hidden="true">3.</span><span>возможность обменяться опытом с
+                коллегами</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="kep-news__training" aria-labelledby="kep-news-training-title">
+        <div class="kep-news__narrow">
+          <h2 class="kep-news__section-title" id="kep-news-training-title">Три направления обучения</h2>
+          <div class="kep-news__training-grid">
+            <article class="kep-news__training-card">
+              <h3>Цифровые<br>навыки</h3>
+              <p>Современные технологии и инструменты для решения ежедневных рабочих задач.</p>
+            </article>
+            <article class="kep-news__training-card">
+              <h3>Эффективные<br>коммуникации</h3>
+              <p>Навыки переговоров, публичных выступлений и конструктивной обратной связи.</p>
+            </article>
+            <article class="kep-news__training-card">
+              <h3>Управление<br>командой</h3>
+              <p>Инструменты развития сотрудников, делегирования и принятия решений.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="kep-news__facts" aria-label="Информация об интенсиве">
+        <div class="kep-news__narrow">
+          <div class="kep-news__stats">
+            <h2 class="kep-news__stats-title">Интенсив в<br>цифрах</h2>
+            <div class="kep-news__stat">
+              <span class="kep-news__stat-value">12</span>
+              <span class="kep-news__stat-label">практических<br>занятий</span>
+            </div>
+            <div class="kep-news__stat">
+              <span class="kep-news__stat-value">6</span>
+              <span class="kep-news__stat-label">приглашенных<br>экспертов</span>
+            </div>
+          </div>
+
+          <div class="kep-news__details">
+            <div class="kep-news__detail">
+              <p>Формат:<br>очно и онлайн.</p>
+            </div>
+            <div class="kep-news__detail">
+              <p>Когда:<br>с 1 по 12 февраля 2027 года.</p>
+            </div>
+          </div>
+
+          <div class="kep-news__important">
+            <p><strong>Важно!</strong><br>Регистрация открыта до 25 января.<br>Количество мест ограничено.</p>
+          </div>
+
+          <!-- Замените #kep-registration на адрес формы/страницы регистрации в Mirapolis. -->
+          <p class="kep-news__register-wrap">
+            <a class="kep-news__register" href="#kep-registration"
+              data-registration-url="#kep-registration">Зарегистрироваться <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+
+</html>
